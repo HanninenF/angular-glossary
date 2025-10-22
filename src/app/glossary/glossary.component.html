@@ -1,0 +1,19 @@
+<div class="glossary_con">
+  <div *ngIf="loading">⏳ Hämtar data...</div>
+
+  <div *ngIf="error" class="error">
+    {{ error }}
+  </div>
+
+  <ul *ngIf="!loading && !error">
+    <li *ngFor="let item of glossary" class="glossary_card glossary">
+      <strong>{{ item.term }}</strong
+      ><br />
+      {{ item.definition }}<br />
+      <em>
+        {{ item.domain || "" }}
+        {{ item.kind ? " - " + item.kind : "" }}
+      </em>
+    </li>
+  </ul>
+</div>
